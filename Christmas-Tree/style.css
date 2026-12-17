@@ -1,0 +1,300 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+min-height: 100vh;
+overflow-x: hidden;
+color: white;
+font-family: "Microsoft YaHei", sans-serif;
+background:
+radial-gradient(ellipse at 50% 40%, #292d68 0%, transparent 55%),
+linear-gradient(160deg, #080d27, #17143e, #090c23);
+}
+
+#snow {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 10;
+}
+
+.welcome, .main {
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+text-align: center;
+position: relative;
+padding: 30px 15px;
+}
+
+.main {
+display: none;
+}
+
+.star {
+font-size: 70px;
+color: #fff3bb;
+text-shadow: 0 0 20px white, 0 0 50px #8caaff;
+animation: glow 2s infinite alternate;
+margin-bottom: 20px;
+}
+
+.small-title, .top-title {
+letter-spacing: 7px;
+color: #c6c8ff;
+font-size: 12px;
+}
+
+.welcome h1 {
+font-family: Georgia, serif;
+font-size: clamp(42px, 8vw, 75px);
+line-height: 1.2;
+margin: 25px 0;
+background: linear-gradient(120deg, #fff, #b9c9ff, #fff1d2);
+-webkit-background-clip: text;
+color: transparent;
+}
+
+.subtitle {
+color: #c8c9e8;
+letter-spacing: 3px;
+font-size: 14px;
+margin-bottom: 40px;
+}
+
+button {
+border: 1px solid rgba(255,255,255,.55);
+background: linear-gradient(120deg, #6577b9, #a18bc9);
+color: white;
+padding: 15px 40px;
+border-radius: 40px;
+font-size: 15px;
+cursor: pointer;
+box-shadow: 0 0 25px #788be866;
+transition: .3s;
+}
+
+button:hover {
+transform: translateY(-4px);
+box-shadow: 0 0 35px #a5baff;
+}
+
+.bottom-text {
+position: absolute;
+bottom: 35px;
+letter-spacing: 5px;
+font-size: 11px;
+color: #9da9d8;
+}
+
+.main h2 {
+margin-top: 20px;
+font-weight: 300;
+font-size: 18px;
+color: #d7ddff;
+}
+
+.countdown {
+display: flex;
+gap: 12px;
+margin: 20px 0 35px;
+}
+
+.countdown div {
+width: 65px;
+padding: 12px 5px;
+border: 1px solid #aebeff66;
+background: #ffffff12;
+border-radius: 12px;
+backdrop-filter: blur(10px);
+}
+
+.countdown span {
+display: block;
+font-size: 26px;
+color: #fff;
+}
+
+.countdown small {
+color: #c1c9ff;
+}
+
+.tree {
+width: 260px;
+height: 330px;
+position: relative;
+margin: 10px 0;
+filter: drop-shadow(0 0 25px #6c8cff55);
+}
+
+.tree-star {
+position: absolute;
+top: -25px;
+left: 110px;
+z-index: 5;
+color: #fff3b0;
+font-size: 45px;
+text-shadow: 0 0 15px #fff, 0 0 35px #a7baff;
+animation: glow 1.5s infinite alternate;
+}
+
+.tree-part {
+position: absolute;
+left: 50%;
+transform: translateX(-50%);
+background: linear-gradient(135deg, #284f81, #102d54 65%, #536e9f);
+clip-path: polygon(50% 0, 100% 100%, 0 100%);
+filter: drop-shadow(0 0 10px #7c9fff);
+}
+
+.part1 {
+top: 20px;
+width: 115px;
+height: 120px;
+}
+
+.part2 {
+top: 85px;
+width: 180px;
+height: 150px;
+}
+
+.part3 {
+top: 165px;
+width: 255px;
+height: 160px;
+}
+
+.tree-trunk {
+position: absolute;
+width: 35px;
+height: 45px;
+background: #765a54;
+left: 112px;
+bottom: -25px;
+}
+
+.decorations {
+position: absolute;
+inset: 0;
+z-index: 3;
+}
+
+.ball {
+position: absolute;
+font-size: 19px;
+filter: drop-shadow(0 0 8px white);
+animation: glow 2s infinite alternate;
+}
+
+.merry {
+font-family: Georgia, serif;
+font-size: 36px;
+color: #f0e9ff;
+margin-top: 25px;
+text-shadow: 0 0 20px #a4baff;
+}
+
+.wish {
+margin: 15px 0 25px;
+color: #c9cce9;
+letter-spacing: 3px;
+font-size: 13px;
+}
+
+.footer {
+margin-top: 45px;
+color: #8d9ac8;
+font-size: 10px;
+letter-spacing: 4px;
+}
+
+.modal {
+display: none;
+position: fixed;
+inset: 0;
+z-index: 20;
+background: #05091bd9;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+
+.card {
+width: min(100%, 380px);
+background: linear-gradient(145deg, #222b55, #171936);
+padding: 35px 25px;
+border-radius: 22px;
+border: 1px solid #aabaff66;
+box-shadow: 0 0 40px #839cff55;
+position: relative;
+text-align: center;
+}
+
+.card h2 {
+margin-bottom: 25px;
+}
+
+.card input, .card textarea {
+width: 100%;
+padding: 14px;
+margin-bottom: 15px;
+border: 1px solid #aabaff55;
+border-radius: 10px;
+background: #ffffff10;
+color: white;
+outline: none;
+font-family: inherit;
+}
+
+.card textarea {
+height: 120px;
+resize: none;
+}
+
+.card input::placeholder, .card textarea::placeholder {
+color: #b6bdd9;
+}
+
+.close {
+position: absolute;
+right: 20px;
+top: 10px;
+font-size: 28px;
+cursor: pointer;
+color: #cbd4ff;
+}
+
+@keyframes glow {
+from { opacity: .7; transform: scale(.95); }
+to { opacity: 1; transform: scale(1.08); }
+}
+
+@media(max-width: 480px) {
+.tree {
+transform: scale(.85);
+margin: -5px 0;
+}
+
+.merry {
+    font-size: 30px;
+}
+
+.countdown {
+    gap: 7px;
+}
+
+.countdown div {
+    width: 58px;
+}
+
+}
+.tree-star {
+    cursor: pointer;
+    user-select: none;
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Christmas Magic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><canvas id="snow"></canvas>
+
+<section class="welcome" id="welcome">
+    <div class="star">✦</div>
+    <p class="small-title">MERRY CHRISTMAS</p >
+    <h1>A Little Christmas<br>Magic</h1>
+    <p class="subtitle">这个冬天，愿所有美好如约而至。</p >
+    <button onclick="enterTree()">开启圣诞之旅</button>
+    <div class="bottom-text">MAKE A WISH ✧</div>
+</section><section class="main" id="main">
+    <div class="top-title">A CHRISTMAS WISH FOR YOU</div>
+    <h2>距离圣诞节还有</h2><div class="countdown">
+    <div><span id="days">00</span><small>天</small></div>
+    <div><span id="hours">00</span><small>时</small></div>
+    <div><span id="minutes">00</span><small>分</small></div>
+    <div><span id="seconds">00</span><small>秒</small></div>
+</div>
+
+<div class="tree">
+    <div class="tree-star">★</div>
+    <div class="tree-part part1"></div>
+    <div class="tree-part part2"></div>
+    <div class="tree-part part3"></div>
+    <div class="tree-trunk"></div>
+    <div class="decorations" id="decorations"></div>
+</div>
+
+<h1 class="merry">Merry Christmas</h1>
+<p class="wish">愿每一份温柔，都能如期抵达。</p >
+
+<button class="wish-button" onclick="showCard()">留下我的祝福</button>
+
+<div class="footer">WITH LOVE · CHRISTMAS 2026</div>
+
+</section><div class="modal" id="modal">
+    <div class="card">
+        <span class="close" onclick="closeCard()">×</span>
+        <h2>写下一份祝福</h2>
+        <input id="nickname" placeholder="请输入你的昵称">
+        <textarea id="message" placeholder="写下你想说的话……"></textarea>
+        <button onclick="submitCard()">挂上圣诞树</button>
+    </div>
+</div>
+<!-- 主人登录窗口 -->
+<div class="modal" id="adminModal">
+    <div class="card">
+        <span class="close" onclick="closeAdminLogin()">×</span>
+        <h2>主人登录</h2>
+
+        <input
+            id="adminUsername"
+            type="text"
+            placeholder="请输入主人用户名"
+        >
+
+        <input
+            id="adminPassword"
+            type="password"
+            placeholder="请输入登录密码"
+        >
+
+        <button onclick="adminLogin()">登录</button>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script></body>
+</html>

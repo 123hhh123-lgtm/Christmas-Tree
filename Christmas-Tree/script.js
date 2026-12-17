@@ -399,3 +399,59 @@ function showAdminLogin() {
 function closeAdminLogin() {
     document.getElementById("adminModal").style.display = "none";
 }
+// 主人登录
+async function adminLogin() {
+    const username = document.getElementById("adminUsername").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    const button = document.querySelector("#adminModal button");
+
+    button.disabled = true;
+    button.textContent = "登录中...";
+
+    try {
+        const { data, error } = await db.functions.invoke(
+            "admin-login",
+            {
+                body: {
+                    username,
+                    password
+                }
+            }
+        );
+
+        if (error) {
+            throw error;
+        }
+
+        if (data.error) {
+            alert(data.error);
+            return;
+        }
+
+        if (data.success && data.session) {
+            const { error: sessionError } = await db.auth.setSession({
+                access_token: data.session.access_token,
+                refresh_token: data.session.refresh_token
+            });
+
+            if (sessionError) {
+                throw sessionError;
+            }
+
+            alert("主人登录成功！");
+            closeAdminLogin();
+
+            return;
+        }
+
+        alert("登录失败，请稍后重试");
+
+    } catch (error) {
+        console.error("登录错误：", error);
+        alert("登录服务暂时不可用，请稍后再试");
+    } finally {
+        button.disabled = false;
+        button.textContent = "登录";
+    }
+}
